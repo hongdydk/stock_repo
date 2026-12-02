@@ -1,6 +1,6 @@
 .deps/
 .venv/
 __pycache__/
-data/
-inputs/
-results/
+/data/
+/inputs/
+/results/logs/

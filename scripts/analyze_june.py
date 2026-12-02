@@ -61,7 +61,10 @@ def metrics(series, calendar):
 
 
 def main():
-    prior_path = RESULTS / "국내상장기업_장기복리_조사.xlsx"
+    workbook_dir = RESULTS / "workbooks"
+    charts_dir = RESULTS / "charts"
+    charts_dir.mkdir(parents=True, exist_ok=True)
+    prior_path = workbook_dir / "국내상장기업_장기복리_조사.xlsx"
     prior = pd.read_excel(prior_path, sheet_name="전체 관측 목록", dtype={"Code": str})
     raw = pd.concat([market_data(year) for year in range(2014, 2026)], ignore_index=True).sort_values("Date")
     calendar = pd.DatetimeIndex(raw.Date.drop_duplicates())
@@ -73,7 +76,7 @@ def main():
                        for code, group in adjusted_data().groupby("ticker")}
     records, index = [], []
     codes = sorted(set(prior.Code) | set(raw_groups))
-    with ZipFile(RESULTS / "2025상반기_주가그래프.zip", "w", ZIP_DEFLATED) as charts:
+    with ZipFile(charts_dir / "2025상반기_주가그래프.zip", "w", ZIP_DEFLATED) as charts:
         for code in codes:
             entry = {"Code": code, "name_in_price_series": labels.get(code)}
             unadjusted, adjusted = raw_groups.get(code), adjusted_groups.get(code)
@@ -125,7 +128,7 @@ def main():
         "종합 순위": "배당 재투자·최신 지분·유동주식·재무·지배구조 등 필수 자료 보완 전까지 미확정.",
         "수정·원시 시세 출처": f"{PRICE_BASE} | {BASE}",
     }
-    path = RESULTS / "국내상장기업_2025상반기_보완.xlsx"
+    path = workbook_dir / "국내상장기업_2025상반기_보완.xlsx"
     with pd.ExcelWriter(path, engine="openpyxl") as writer:
         for name, data in [
             ("조사 집계", pd.Series(summary).rename_axis("항목").reset_index(name="값")),

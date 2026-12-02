@@ -206,7 +206,10 @@ def overlap(funds, universe, candidates):
 
 
 def main():
-    OUTPUT.mkdir(exist_ok=True)
+    charts_dir = OUTPUT / "charts"
+    workbook_dir = OUTPUT / "workbooks"
+    for directory in (charts_dir, workbook_dir):
+        directory.mkdir(parents=True, exist_ok=True)
     history = pd.concat([pd.read_parquet(DATA / f"marcap-{year}.parquet", columns=CORE)
                          for year in YEARS], ignore_index=True)
     history["Market"] = history.Market.replace("KOSDAQ GLOBAL", "KOSDAQ")
@@ -250,7 +253,7 @@ def main():
     all_codes = sorted(set(history_groups) | set(current.index) | set(company.Code) | set(delisted.index))
     records = []
     chart_links = []
-    with ZipFile(OUTPUT / "기업별_주가그래프.zip", "w", ZIP_DEFLATED) as charts:
+    with ZipFile(charts_dir / "기업별_주가그래프.zip", "w", ZIP_DEFLATED) as charts:
         for code in all_codes:
             block = history_groups.get(code)
             verified = verified_groups.get(code)
@@ -445,7 +448,7 @@ def main():
         "기존 ETF 중복": overlaps,
         "출처": pd.Series(sources, name="출처·설명").rename_axis("데이터").reset_index(),
     }
-    with pd.ExcelWriter(OUTPUT / "국내상장기업_장기복리_조사.xlsx", engine="openpyxl") as excel:
+    with pd.ExcelWriter(workbook_dir / "국내상장기업_장기복리_조사.xlsx", engine="openpyxl") as excel:
         for name, frame in sheets.items():
             frame.to_excel(excel, sheet_name=name, index=False, freeze_panes=(1, 2))
             sheet = excel.sheets[name]

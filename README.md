@@ -9,9 +9,9 @@ Python 3.12에서 저장소를 작업 디렉터리로 두고 실행한다.
 ```bash
 python -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python collect.py
-.venv/bin/python collect_mirrors.py
-.venv/bin/python analyze.py
+.venv/bin/python scripts/collect.py
+.venv/bin/python scripts/collect_mirrors.py
+.venv/bin/python scripts/analyze.py
 ```
 
 `collect.py`는 커밋을 고정한 [FinanceData marcap](https://github.com/FinanceData/marcap/tree/17e877a031e4292aeee91e01dfa28a44c02298f3) Parquet로 2014~2024년을 수집한다. `collect_mirrors.py`는 Git과 Git LFS가 필요하다. 2026-12-01 KRX/KIND 목록·폐지 미러, 2014년 12월~2024년 12월 pykrx 수정 시세, OpenDART 지분·EPS·배당 미러, FTC 계열사 원장과 ETF 스냅샷을 내려받는다. 수정 시세는 Git LFS에 선언된 SHA-256과 대조한다. 2025~2026년 주가와 수익률은 평가에 사용하지 않는다.
@@ -57,8 +57,34 @@ python -m venv .venv
 기존 조사 엑셀과 기준 입력을 생성한 뒤 같은 작업 디렉터리에서 실행한다.
 
 ```bash
-.venv/bin/python collect_june.py
-.venv/bin/python analyze_june.py
+.venv/bin/python scripts/collect_june.py
+.venv/bin/python scripts/analyze_june.py
 ```
 
 보완본의 시세 마감일은 2025-06-30 종가다. 2023년 말·2024년 말 지표와 기존 공시 및 ETF 기준일을 보존한다. 2025년 상반기는 연간 상승 횟수에 더하지 않는다. 마감일까지의 CAGR은 실제 경과 일수로 연율화한다. 2025년 하반기 및 2026년 주가를 사용하지 않는다. 공시와 ETF의 관측일이 시세 마감일보다 늦을 수 있으므로 이 보완본을 당시 투자 가능 모집단으로 수행한 백테스트로 해석할 수 없다.
+
+
+## 시각화 보고서
+
+[국내 장기 성장주 조사와 ETF 편입 분석](docs/index.html)은 브라우저에서 열 수 있다. 주가 선별 과정, 참고 종목, ETF 편입 비중·종목 수, 기존 보유 ETF와의 종목·산업 중복을 표시한다. 상세 원장은 `docs/data/`의 Markdown 표 세 파일로 제공한다.
+
+2025년 상반기 분석 엑셀과 ETF 원장을 준비한 뒤 같은 작업 디렉터리에서 `.venv/bin/python scripts/build_docs.py`를 실행하면 HTML과 Markdown을 다시 생성할 수 있다.
+
+
+## 저장소 구조
+
+```text
+scripts/            데이터 수집, 분석, 보고서 생성
+  templates/        시각화 보고서 HTML 템플릿
+docs/               브라우저에서 여는 보고서
+  data/             보고서의 종목·ETF Markdown 표
+results/
+  workbooks/        조사 엑셀
+  charts/           종목별 그래프 ZIP
+  archives/         재실행용 코드 ZIP
+  logs/             로컬 실행 로그
+data/               로컬 원천 데이터 캐시
+inputs/             선택 입력 원장
+```
+
+조사 자료는 [상반기 보완 엑셀](results/workbooks/국내상장기업_2025상반기_보완.xlsx), [상반기 주가 그래프](results/charts/2025상반기_주가그래프.zip), [재실행 코드](results/archives/재실행_Python_코드.zip)에서 확인할 수 있다. 원천 데이터 캐시, 선택 입력 원장 및 로그는 로컬에서 관리한다.

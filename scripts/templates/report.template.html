@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국내 장기 성장주 조사와 ETF 편입 분석</title>
+<style>
+:root{color-scheme:light;--paper:#f5f4ef;--ink:#142922;--muted:#455750;--line:#ccd7ce;--green:#147550;--mint:#d4eadc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6}
+a{color:#0d6543;text-underline-offset:3px}header{background:#112f27;color:#f2f8f0;padding:3.5rem max(1.4rem,calc((100vw - 1080px)/2));}
+header h1{margin:.25rem 0 .5rem;font-size:clamp(2rem,5.5vw,3.65rem);line-height:1.13;letter-spacing:-.06em}
+header p{margin:.6rem 0;color:#c8dfd0}header .date{font-size:.9rem;color:#aff0c2;font-weight:700}
+main{max-width:1120px;margin:auto;padding:0 1.25rem 3rem}nav{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+section{padding-top:2rem}h2,h3{letter-spacing:-.035em;line-height:1.3}h2{margin:0 0 .7rem;font-size:1.65rem}
+.summary,.grid{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.15rem 0}
+.summary div,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.15rem}
+.summary strong{display:block;font-size:2rem;line-height:1.3;color:var(--green)}.summary span,.note{color:var(--muted)}
+.grid{grid-template-columns:1fr 1fr}.panel h3{margin:0 0 .6rem}
+.bars{list-style:none;padding:0;margin:0}.bars li{margin:.62rem 0}.bars li>div:first-child{display:flex;justify-content:space-between;gap:.75rem;font-size:.91rem}
+.track{height:8px;background:var(--mint);border-radius:8px;overflow:hidden;margin-top:.24rem}.track i{height:100%;display:block;background:var(--green);border-radius:8px}
+.table{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid #e4ebe5;min-width:5rem}th{background:#e3eee5;color:#1e4536}td:first-child{font-weight:650}
+details{margin:1rem 0}summary{cursor:pointer;font-weight:700}label{display:block;margin:.8rem 0 .35rem}input{padding:.55rem;border:1px solid #6c8276;border-radius:5px;width:min(100%,24rem)}a:focus-visible,summary:focus-visible,input:focus-visible,.table:focus-visible{outline:3px solid #147550;outline-offset:3px}
+footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}.downloads{display:flex;gap:.8rem 1.3rem;flex-wrap:wrap}.note{font-size:.93rem}
+@media(max-width:700px){.summary,.grid{grid-template-columns:1fr}header{padding-top:2rem;padding-bottom:2rem}}
+@media print{header{background:white;color:black;padding:0}header p,header .date{color:black}.table{overflow:visible}nav{display:none}section,.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<p class="date">주가 2025년 6월 30일 마감 · ETF 2026년 4월 30일 스냅샷</p>
+<h1>국내 장기 성장주 조사<br>ETF 편입 분석</h1>
+<p>수정주가로 고른 참고 종목이 국내 ETF에 얼마나 담겨 있는지 비교했습니다.</p>
+</header>
+<main>
+<nav aria-label="보고서 목차"><a href="#stocks">주가 선별</a><a href="#etf">ETF 비교</a><a href="#overlap">보유 ETF 중복</a><a href="#data">자료와 기준</a></nav>
+<section id="stocks">
+<h2>주가 선별</h2>
+<div class="summary">
+<div><strong>$latest</strong><span>조사 목록 종목코드</span></div>
+<div><strong>$coverage</strong><span>분석 기간 일별 수정주가 확보</span></div>
+<div><strong>$cohort</strong><span>ETF 편입 비교용 참고 종목</span></div>
+</div>
+<div class="panel"><h3>수정주가 기준별 종목 수</h3><ul class="bars">$price_bars</ul></div>
+<p>2014년 말부터 2025년 6월 말까지 CAGR 8% 이상, 2015~2024년 중 7년 이상 상승으로 $joint개를 골랐습니다. 기존 조사에서 확인된 제외 사유와 공시상 최대주주 측 지분이 50% 이상인 경우를 반영해 $cohort개를 남겼습니다. 공시 기준일에 지분 50% 미만을 확인한 종목은 $known개이며, $unknown개는 이 조건이 미확인입니다.</p>
+<p class="note">기존 주가 우대 네 조건을 동시에 충족한 관측 종목은 0개입니다. ETF 비교에서는 MDD 30% 이내와 2년 이내 회복을 선별 조건에서 뺐습니다. 배당 재투자와 최신 지배구조를 포함한 종합 순위는 보류 상태입니다.</p>
+<details><summary>참고 종목 전체 보기</summary>
+<label for="stock-filter">종목명 또는 코드 검색</label><input id="stock-filter" type="search" autocomplete="off">
+<p id="stock-status" class="note" aria-live="polite"></p>
+$stocks
+</details>
+</section>
+<section id="etf">
+<h2>ETF 검토 우선순위</h2>
+$picks
+<p class="note">편입 비중이 높으면 소수 종목이나 업종에 집중될 수 있습니다. 종목 수가 많아도 ETF에서 차지하는 비중은 낮을 수 있습니다.</p>
+<div class="grid">
+<div class="panel"><h3>편입 비중 상위</h3><ul class="bars">$weight_bars</ul></div>
+<div class="panel"><h3>편입 종목 수 상위</h3><ul class="bars">$breadth_bars</ul></div>
+</div>
+<details><summary>편입 비중 상위 15개와 지분 확인분 보기</summary>$ranked</details>
+<p class="note">동일 날짜 편입 원장 $raw_fund_count개에서 편입 비중 합계 99.5~100.5%, 비중 결측·음수 없음, 국내 상장 코드 매칭 비중 80% 이상, 레버리지·인버스 명칭 제외를 적용해 $fund_count개를 비교했습니다. 원장에 포함된 ETF만 집계했습니다. 국내 비중은 공개 종목 원장과 코드로 대조한 값입니다.</p>
+</section>
+<section id="overlap">
+<h2>기존 보유 ETF와 중복</h2>
+$overlap
+<p>중복률은 비교 ETF 안에서 기존 ETF에도 담긴 종목의 비중 합계입니다. WON 금융과 KODEX 전력은 2026년 4월 30일 자료를 사용했습니다. WON 피지컬AI는 2026년 12월 2일 변동 자료에서 확인한 종목만 대조했습니다. 이 열은 서로 다른 시점의 일부 교집합입니다.</p>
+<details><summary>산업 분류 기준 중복 보기</summary>
+$sector_overlap
+<p class="note">종목 원장의 산업 분류가 같은 편입 종목의 비중을 합산했습니다. 지주회사의 실제 사업 노출이나 한 기업의 여러 사업 부문을 반영하기 어렵습니다. 미분류 비중에서 현금은 제외했습니다.</p>
+</details>
+<p class="note">산업 측면에서 방산·우주 ETF는 기존 금융 테마와 거리가 있지만 산업재에 집중합니다. 수소·전력·ESS ETF는 전력설비 테마와 겹칠 수 있습니다. 확인한 종목 중복이 작아도 간접 산업 노출은 남을 수 있습니다.</p>
+</section>
+<section id="data">
+<h2>자료와 기준</h2>
+<p>2025년 7월 이후 주가를 종목 선별에 사용하지 않았습니다. ETF 편입 내역은 2026년의 사후 스냅샷입니다. 실제 현재 편입, 보수, 순자산, 거래 유동성은 이번 비교에서 확인하지 않았습니다. ETF 순위는 당시 관측 편입 비중을 기준으로 합니다.</p>
+<div class="downloads">
+<a href="../results/workbooks/국내상장기업_2025상반기_보완.xlsx">조사 엑셀</a>
+<a href="data/stock-screen.md">참고 종목 표</a>
+<a href="data/etf-ranking.md">ETF 비교 표</a>
+<a href="data/etf-holdings-matches.md">ETF별 편입 종목 표</a>
+<a href="../README.md">분석 방법</a>
+</div>
+<footer class="downloads"><a href="$etf_source/etf_pdf_valid392.csv">ETF 편입 미러</a><a href="$physical_source">피지컬AI 편입 변동 미러</a></footer>
+</section>
+</main>
+<script>
+document.querySelector("#stock-filter").addEventListener("input", (event) => {
+  const query = event.target.value.trim().toLowerCase();
+  const rows = Array.from(document.querySelectorAll("#stock-table tbody tr"));
+  rows.forEach((row) => { row.hidden = !row.textContent.toLowerCase().includes(query); });
+  document.querySelector("#stock-status").textContent = rows.filter((row) => !row.hidden).length + "개 종목";
+});
+</script>
+</body>
+</html>
